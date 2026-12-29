@@ -41,19 +41,19 @@ export function InputPanel({ form, result, set }: Props) {
 
       <section className="card">
         <h2>
-          <span className="step">2</span> Bike & loan
+          <span className="step">2</span> Vehicle & loan
         </h2>
         <Field
           label="Ex-showroom price"
-          placeholder="e.g. 2,00,000"
+          placeholder="e.g. 8,00,000"
           prefix="₹"
           value={form.exShowroom}
           onChange={(v) => set('exShowroom', v)}
-          slider={{ min: 50000, max: 1500000, step: 5000 }}
+          slider={{ min: 50000, max: 5000000, step: 10000 }}
         />
         <Field
           label="Road tax, insurance & others"
-          placeholder="e.g. 35,000"
+          placeholder="e.g. 1,00,000"
           prefix="₹"
           value={form.onRoadExtras}
           onChange={(v) => set('onRoadExtras', v)}
@@ -110,12 +110,13 @@ export function InputPanel({ form, result, set }: Props) {
         <div className="pair">
           <Field
             label="Mileage"
-          placeholder="e.g. 35"
+          placeholder="e.g. 18"
             suffix="km/l"
             value={form.mileage}
             min={1}
             max={150}
             onChange={(v) => set('mileage', v)}
+            hint="CNG: km/kg. Electric: km/kWh."
           />
           <Field
             label="Fuel price"
@@ -124,10 +125,11 @@ export function InputPanel({ form, result, set }: Props) {
             suffix="/l"
             value={form.fuelPrice}
             onChange={(v) => set('fuelPrice', v)}
+            hint="CNG: per kg. Electric: per kWh."
           />
         </div>
         <Field
-          label="Years you'll keep the bike"
+          label="Years you'll keep the vehicle"
           placeholder="e.g. 8"
           suffix="yrs"
           value={form.lifespanYears}
@@ -155,7 +157,7 @@ export function InputPanel({ form, result, set }: Props) {
           prefix="₹"
           value={form.thirdPartyTotal}
           onChange={(v) => set('thirdPartyTotal', v)}
-          hint="One total for years 5 to 8."
+          hint="One total for all the years, not per year."
         />
         <Field
           label="First-party premium per year"
@@ -184,7 +186,7 @@ export function InputPanel({ form, result, set }: Props) {
       <details className="card">
         <summary>
           <h2>
-            <span className="step">5</span> Gear & accessories
+            <span className="step">5</span> Accessories
           </h2>
           <span className="summary-value">
             {result.gear > 0 ? rupees(result.gear) : 'Optional'}

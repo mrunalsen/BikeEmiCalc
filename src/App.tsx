@@ -6,6 +6,7 @@ import { percent, rupees } from './lib/format'
 import { EMPTY_FORM, missingFields, toInputs } from './lib/form'
 import type { Form } from './lib/form'
 
+// Old name kept so details people already saved still load.
 const STORAGE_KEY = 'bike-calc-form'
 
 function loadForm(): Form {
@@ -42,12 +43,12 @@ function App() {
   return (
     <>
       <header className="top">
-        <p className="kicker">Bike affordability calculator</p>
+        <p className="kicker">Vehicle EMI & affordability calculator</p>
         <h1>
-          Know the <em>real</em> cost before you ride.
+          Know the <em>real</em> cost before you buy.
         </h1>
         <p className="lede">
-          EMI is only the start. This adds fuel, insurance, maintenance and gear,
+          EMI is only the start. This adds fuel, insurance, maintenance and accessories,
           then checks it all against 15% of your income.
         </p>
         <button type="button" className="clear" onClick={() => setForm(EMPTY_FORM)}>
@@ -65,8 +66,8 @@ function App() {
       </main>
 
       <footer>
-        Based on the Zero1 bike affordability spreadsheet. Estimates only, not
-        financial advice.
+        Based on the Zero1 affordability spreadsheet. Estimates only, not financial
+        advice.
       </footer>
 
       {ready && (

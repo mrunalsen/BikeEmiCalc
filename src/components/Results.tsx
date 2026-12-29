@@ -23,14 +23,14 @@ function Verdict({ result }: { result: Result }) {
         <span className="badge" aria-hidden="true">
           {affordable ? '✓' : '✕'}
         </span>
-        <h2>{affordable ? 'Yes, ride on.' : 'Not yet.'}</h2>
+        <h2>{affordable ? 'Yes, go for it.' : 'Not yet.'}</h2>
       </div>
       <p className="verdict-text">
         {netIncome <= 0 ? (
           'Enter your income to see the answer.'
         ) : (
           <>
-            This bike costs <strong>{rupees(monthly)}</strong> a month on
+            This vehicle costs <strong>{rupees(monthly)}</strong> a month on
             average, which is{' '}
             <strong>
               {rupees(gap)} {affordable ? 'under' : 'over'}
@@ -75,7 +75,7 @@ function Targets({ result }: { result: Result }) {
       <div className="card tile">
         <p className="eyebrow">Income needed</p>
         <p className="figure">{compactRupees(result.requiredIncome)}</p>
-        <p className="hint">a year after tax, for this bike</p>
+        <p className="hint">a year after tax, for this vehicle</p>
       </div>
     </div>
   )
@@ -100,7 +100,7 @@ function Breakdown({ result }: { result: Result }) {
       note: 'Service and extras',
       total: result.maintenance,
     },
-    { label: 'Gear', note: 'One-time', total: result.gear },
+    { label: 'Accessories', note: 'One-time', total: result.gear },
   ]
   const share = (v: number) => (result.lifetime > 0 ? v / result.lifetime : 0)
   const shown = active === null ? null : parts[active]

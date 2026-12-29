@@ -38,7 +38,7 @@ const REQUIRED = [
   ['monthlyKm', 'Monthly travel'],
   ['mileage', 'Mileage'],
   ['fuelPrice', 'Fuel price'],
-  ['lifespanYears', "Years you'll keep the bike"],
+  ['lifespanYears', "Years you'll keep the vehicle"],
 ] as const
 
 export const missingFields = (form: Form) =>

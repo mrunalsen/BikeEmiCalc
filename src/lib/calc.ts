@@ -1,17 +1,16 @@
 // The model mirrors "Zero1 Bike Affordability Calculator.xlsx".
-// Comments name the cells on the "GT 650" sheet.
+// The maths is the same for any vehicle. Comments name the cells on the "GT 650" sheet.
 
 export const AFFORDABILITY_LIMIT = 0.15
 export const MIN_DOWNPAYMENT_PCT = 20
 
 export const GEAR_ITEMS = [
-  { key: 'engineGuard', label: 'Engine guard' },
-  { key: 'radiatorGuard', label: 'Radiator guard' },
-  { key: 'bikeCover', label: 'Bike cover' },
-  { key: 'helmet', label: 'Helmet' },
-  { key: 'jacket', label: 'Jacket' },
-  { key: 'gloves', label: 'Gloves' },
-  { key: 'boots', label: 'Boots' },
+  { key: 'guards', label: 'Guards & protection' },
+  { key: 'cover', label: 'Vehicle cover' },
+  { key: 'interior', label: 'Seat covers & mats' },
+  { key: 'electronics', label: 'Electronics' },
+  { key: 'safetyGear', label: 'Helmet & safety gear' },
+  { key: 'other', label: 'Other' },
 ] as const
 
 export type GearKey = (typeof GEAR_ITEMS)[number]['key']
@@ -74,7 +73,7 @@ export function calculate(i: Inputs) {
     { label: 'Fuel', amount: fuelYearly / 12 },
     { label: 'Insurance', amount: insurance / life / 12 },
     { label: 'Maintenance', amount: maintenance / life / 12 },
-    { label: 'Gear', amount: gear / life / 12 },
+    { label: 'Accessories', amount: gear / life / 12 },
   ]
 
   // Highest ex-showroom price that still passes, everything else unchanged.

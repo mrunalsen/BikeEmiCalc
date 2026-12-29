@@ -1,6 +1,7 @@
-# Bike Affordability Calculator
+# Vehicle EMI & Affordability Calculator
 
-A web version of `Zero1 Bike Affordability Calculator.xlsx`. A bike counts as affordable
+Works for any vehicle: bike, scooter, car and so on. The model comes from
+`Zero1 Bike Affordability Calculator.xlsx`. A vehicle counts as affordable
 when its average monthly ownership cost is 15% or less of monthly income after tax.
 
 ```sh
